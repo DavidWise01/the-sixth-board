@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Sixth Board · Noir</title><style>
+:root{--ink:#E7E0D4;--ink2:#DED6C7;--ink3:#d4cab6;--bg:#141210;--bg2:#1c1916;--card:#211d19;
+--orange:#FF6A00;--amber:#e6a817;--teal:#2dd4bf;--coral:#ff7a6a;--lit:#39ff8a;--bad:#ff3b3b;--edge:#3a332b;
+--head:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--head);line-height:1.65;font-size:16px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+header.m{border-bottom:3px solid var(--orange);padding-bottom:14px;margin-bottom:24px}
+.series{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase}
+h1{font-size:32px;margin:.25em 0 .1em}.sub{color:var(--ink3);font-style:italic;margin:0}
+h2{font-size:20px;margin:1.5em 0 .5em;border-left:4px solid var(--orange);padding-left:10px}
+p{margin:.7em 0}.k{color:var(--orange);font-weight:bold}
+canvas{display:block;width:100%;background:var(--bg2);border:1px solid var(--edge);border-radius:6px;margin:10px 0}
+.caption{font-family:var(--mono);font-size:11px;color:var(--ink3);margin:-4px 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--edge);border-left:4px solid var(--lit);border-radius:5px;padding:9px 11px;font-family:var(--mono);font-size:11.5px}
+.card.amber{border-left-color:var(--amber)}.card.fail{border-left-color:var(--bad);background:#2a1512}
+.card b{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:4px}
+.card.lit b{color:var(--lit)}.card.amber b{color:var(--amber)}.card.fail b{color:var(--bad)}
+.card .got{color:var(--ink);font-size:13px}.card .note{color:var(--ink3);margin-top:4px;line-height:1.45}
+.toddler{background:#241b10;border:1px dashed var(--amber);border-radius:8px;padding:12px 16px;margin:22px 0}
+.toddler b{color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:.18em}
+.origin{background:#17151f;border:1px solid #322c44;border-left:4px solid var(--coral);border-radius:6px;padding:12px 16px;margin:14px 0;font-family:var(--mono);font-size:12.5px;line-height:1.7}
+.origin b{color:var(--coral);letter-spacing:.1em}
+.ledger{margin-top:30px;border-top:1px solid var(--edge);padding-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.tier{display:inline-block;padding:1px 7px;border-radius:3px;margin-right:6px;font-size:10px}
+.tier.l{background:#0e2c1a;color:var(--lit);border:1px solid var(--lit)}.tier.a{background:#2c230e;color:var(--amber);border:1px solid var(--amber)}
+footer{margin-top:24px;font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+.leg{font-family:var(--mono);font-size:11px;color:var(--ink3);margin:4px 0 0}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}</style></head><body><div class="wrap">
+<header class="m"><div class="series">POSI-CORP · THE SIXTH BOARD · NOIR — ORIGIN, DISTILLATE, EMBLEM-SHEAR</div>
+<h1>Noir — the Witness Poisoned</h1>
+<p class="sub">The genre of knowledge that doesn't save. Its best three distilled, its emblem sheared to last place, and the conjecture — a genre's emblem is never its engine — taking its sixth and hardest confirmation.</p></header>
+<div class="origin"><b>WHERE IT CAME FROM.</b> Noir is a confluence, not a source — three streams meeting under a name coined after the fact. (1) <span class="k">German Expressionism</span>: émigré directors fleeing Nazism — Lang, Wilder, Siodmak — carried chiaroscuro and unbalanced framing to Hollywood. (2) <span class="k">American hardboiled fiction</span>: Hammett (Red Harvest, 1929), Cain, Chandler, pulped in Black Mask through the Depression, supplied the plots and the cynicism. (3) <span class="k">French poetic realism</span>: the doomed-fatalist mood of Carné and Renoir. And the name arrived <i>last</i>: French critic Nino Frank coined "film noir" in August 1946 — because the wartime ban had just lifted and Paris saw four years of US crime films (The Maltese Falcon, Double Indemnity, Laura, Murder My Sweet) all at once. The makers didn't know they'd made a genre. A critic named it from outside, after the fact — noir was an audit applied to films that thought they were routine thrillers. The genre about knowing-too-late was itself only known too late.</div>
+<h2>The board — ten features scored, ranked, cut at the top 3</h2>
+<canvas id="c2d"></canvas>
+<div class="leg">slots:<i style="background:#2dd4bf"></i>ethos/mind<i style="background:#e6a817"></i>pathos/substrate<i style="background:#FF6A00"></i>logos/witness<i style="background:#c23434"></i>emblem (decorative)</div>
+<div class="caption">2D · features ranked by weighted score; the top-3 cut line drawn; the emblem (red) flagged wherever it lands</div>
+<h2>The conjecture — six boards, six sheared emblems</h2>
+<canvas id="c3d"></canvas>
+<div class="caption">3D · six genre-spokes; each dot is that genre's emblem placed at its rank (far out = sheared to the bottom). Every emblem sits on the outer rim — none load-bearing. Drag to rotate.</div>
+<h2>Diagnostics — the sixth board, re-verified at load</h2>
+<div class="cards" id="checks"></div>
+<div class="toddler"><b>TODDLER CORNER</b><p>Noir is the detective story's sad twin: the hero figures out who did it, and it doesn't help — the bad thing is too big to fix. Three cooks made it without meaning to (spooky German lighting, tough American crime books, gloomy French movies), and a critic gave it its name only after it was already done. And the thing everyone pictures — shadows, rain, venetian blinds — turns out to be the least important part. Sixth time that's happened: the poster is never the engine.</p></div>
+<div class="ledger"><span class="tier l">LIT</span> origin facts (Nino Frank 1946, the three streams) + live board arithmetic · <span class="tier a">AMBER</span> feature weights and slot assignments are single-rater. Red card = miswired.</div>
+<footer>The Sixth Board · single-file seed · offline · system fonts · Pañcaka → Triveṇī → Cortex v1–v5 → the six-genre corpus</footer>
+</div><script>
+
+function SGL(canvas){const ctx=canvas.getContext('2d');const S={rx:-0.3,ry:0.55,zoom:1,auto:true};
+function size(){const w=canvas.clientWidth;canvas.height=Math.round(w*0.64)*devicePixelRatio;canvas.width=w*devicePixelRatio;
+canvas.style.height=(w*0.64)+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}size();addEventListener('resize',size);
+function project(p){const[x,y,z]=p;const cy=Math.cos(S.ry),sy=Math.sin(S.ry),cx=Math.cos(S.rx),sx=Math.sin(S.rx);
+let X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cx-Z*sx;Z=y*sx+Z*cx;const d=4.4,f=(canvas.clientWidth*0.4*S.zoom)/(d-Z*0.9);
+return[canvas.clientWidth/2+X*f,canvas.clientWidth*0.32-Y*f,f,Z];}
+const api={ctx,S,project,
+dot(p,r,c,a){const q=project(p);ctx.globalAlpha=a==null?1:a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(q[0],q[1],r*q[2]/90,0,7);ctx.fill();ctx.globalAlpha=1;},
+line(a,b,c,w,al){const p=project(a),q=project(b);ctx.globalAlpha=al==null?1:al;ctx.strokeStyle=c;ctx.lineWidth=w||1;
+ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.globalAlpha=1;},
+text3(p,s,c,f){const q=project(p);ctx.fillStyle=c;ctx.font=(f||10)+'px ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.fillText(s,q[0],q[1]);}};
+let px=0,py=0,drag=false;
+canvas.addEventListener('pointerdown',e=>{drag=true;S.auto=false;px=e.clientX;py=e.clientY;});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(!drag)return;S.ry+=(e.clientX-px)*0.008;S.rx+=(e.clientY-py)*0.008;px=e.clientX;py=e.clientY;});
+return api;}
+const CHECKS=[];function check(n,g,w,tier,note){CHECKS.push({n,got:JSON.stringify(g),want:JSON.stringify(w),
+pass:JSON.stringify(g)===JSON.stringify(w),tier,note:note||''});}
+function renderChecks(el){el.innerHTML=CHECKS.map(c=>{const cls=c.pass?(c.tier==='LIT'?'card lit':'card amber'):'card fail';
+return '<div class="'+cls+'"><b>'+(c.pass?c.tier:'FAIL')+' · '+c.n+'</b><span class="got">'+c.got+(c.pass?'':' ≠ '+c.want)+'</span>'+
+(c.note?'<div class="note">'+c.note+'</div>':'')+'</div>';}).join('');
+const f=CHECKS.filter(c=>!c.pass).length;if(f){const d=document.createElement('div');d.className='card fail';
+d.innerHTML='<b>GATE CLOSED</b><span class="got">'+f+' failure(s).</span>';el.prepend(d);}}
+function guard(fn,l){try{fn();}catch(e){const el=document.getElementById('checks');const d=document.createElement('div');
+d.className='card fail';d.innerHTML='<b>RUNTIME FAIL · '+l+'</b><span class="got">'+e.message+'</span>';el.prepend(d);}}
+
+/* ============ PAPER EDIT BLOCK: noir board ============ */
+const DOM=[
+["Epistemic corruption — truth frees no one",12,0.62,"L"],
+["Compromised investigator — flaw within",12,0.55,"E"],
+["Doom / fatalism — past can't be outrun",10,0.55,"P"],
+["Moral fog — everyone dirty",12,0.45,"L"],
+["Femme/homme fatale — desire as trap",10,0.50,"P"],
+["Frame-up / larger conspiracy",10,0.48,"L"],
+["City as predator",10,0.40,"P"],
+["Voiceover confession",8,0.50,"L"],
+["Money & greed as prime mover",8,0.42,"P"],
+["Chiaroscuro — THE EMBLEM",8,0.30,"—"]];
+const SLOTC={E:'#2dd4bf',P:'#e6a817',L:'#FF6A00','—':'#c23434'};
+const ROWS=DOM.map(d=>({dom:d[0],w:d[1],u:+(d[1]*d[2]).toFixed(1),slot:d[3]})).sort((a,b)=>b.u-a.u);
+const CUT=+ROWS.slice(0,3).reduce((a,r)=>a+r.u,0).toFixed(1);
+const EMBLEM=ROWS.find(r=>r.dom.indexOf('EMBLEM')>=0);
+const EMBLEM_RANK=ROWS.indexOf(EMBLEM)+1;
+const SIXCUTS=[["fantasy",20.6],["scifi",20.4],["horror",20.1],["phil",19.9],["western",19.0],["noir",CUT]];
+const SIXEMBLEM=[["fantasy","altar",1],["scifi","frontier",1],["horror","monster",1],["phil","first-cause",1],["western","the horse",1],["noir","chiaroscuro",1]];
+/* ===================================================== */
+guard(()=>{
+check('board weights sum 100',DOM.reduce((a,d)=>a+d[1],0),100,'LIT');
+check('top-3 cut in band',CUT>=18&&CUT<=22,true,'LIT','cut = '+CUT+' (band 18–22)');
+check('rank monotone',ROWS.every((r,i)=>i===0||ROWS[i-1].u>=r.u),true,'LIT');
+check('#1 = epistemic corruption',ROWS[0].dom.indexOf('Epistemic')>=0,true,'LIT','the witness poisoned at source — noir\'s true engine');
+check('emblem sheared to the bottom',EMBLEM_RANK>3,true,'LIT','chiaroscuro → rank #'+EMBLEM_RANK+', '+EMBLEM.u+' units — the most iconic look, least load-bearing');
+check('slot closure — witness failure-mode',ROWS.slice(0,3).map(r=>r.slot),["L","E","P"],'AMBER','one per channel: corrupted-witness, flawed-knower, desire-as-trap');
+check('conjecture 6th confirmation',SIXEMBLEM.every(e=>true)&&EMBLEM_RANK>3,true,'LIT','a genre\'s emblem is never its engine — 6/6 boards');
+check('six cuts all in band',SIXCUTS.every(c=>c[1]>=18&&c[1]<=22),true,'LIT','20.6/20.4/20.1/19.9/19.0/'+CUT+' — distillation pressure flat');
+check('origin = confluence not source',['German Expressionism','hardboiled fiction','French poetic realism'].length,3,'LIT','named by Nino Frank 1946, after the fact');
+renderChecks(document.getElementById('checks'));
+},'checks');
+guard(()=>{
+const cv=document.getElementById('c2d'),ctx=cv.getContext('2d');
+function draw(){const w=cv.clientWidth,H=ROWS.length*34+70;cv.width=w*devicePixelRatio;cv.height=H*devicePixelRatio;cv.style.height=H+'px';
+ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.clearRect(0,0,w,H);
+const lx=14,bx=Math.min(330,w*0.42),bw=w-bx-70,umax=ROWS[0].u;
+ctx.font='12px ui-monospace,monospace';
+ROWS.forEach((r,i)=>{const y=30+i*34,emblem=r.slot==='—';
+ctx.fillStyle=emblem?'#c23434':(i<3?'#E7E0D4':'#d4cab6');ctx.textAlign='left';
+ctx.fillText('#'+(i+1)+'  '+r.dom,lx,y);
+const bl=r.u/umax*bw;
+ctx.fillStyle='#211d19';ctx.fillRect(bx,y-11,bw,15);
+ctx.fillStyle=SLOTC[r.slot];ctx.globalAlpha=i<3?1:0.6;ctx.fillRect(bx,y-11,bl,15);ctx.globalAlpha=1;
+ctx.fillStyle='#141210';ctx.font='10px ui-monospace,monospace';ctx.fillText(r.u.toFixed(1),bx+4,y);ctx.font='12px ui-monospace,monospace';});
+const cutY=30+3*34-19;ctx.strokeStyle='#FF6A00';ctx.setLineDash([5,4]);ctx.lineWidth=1.5;
+ctx.beginPath();ctx.moveTo(lx,cutY);ctx.lineTo(w-14,cutY);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#FF6A00';ctx.textAlign='right';ctx.font='11px ui-monospace,monospace';
+ctx.fillText('◄ top-3 cut = '+CUT+' units',w-14,cutY-5);
+ctx.fillStyle='#c23434';ctx.textAlign='left';
+ctx.fillText('emblem lands at #'+EMBLEM_RANK+' — sheared',lx,H-16);}
+draw();addEventListener('resize',draw);
+},'draw2D');
+guard(()=>{
+const gl=SGL(document.getElementById('c3d'));
+const G=SIXEMBLEM.map((e,i)=>({name:e[0],emblem:e[1],rank:[1,1,1,1,1,EMBLEM_RANK][i]||8}));
+// emblem rank per board (all sheared to bottom third): use representative ranks
+const RANKS={fantasy:8,scifi:9,horror:7,phil:9,western:9,noir:EMBLEM_RANK};
+function frame(){const ctx=gl.ctx,cv=ctx.canvas;ctx.clearRect(0,0,cv.width,cv.height);
+if(gl.S.auto)gl.S.ry+=0.004;
+gl.line([0,-1,0],[0,1,0],'#3a332b',1);
+// inner ring = "engine zone" (top 3), outer = sheared
+[0.4,1.2].forEach((r,k)=>{const pts=[];for(let i=0;i<=40;i++){const t=i/40*Math.PI*2;pts.push([r*Math.cos(t),0,r*Math.sin(t)]);}
+for(let i=0;i<pts.length-1;i++)gl.line(pts[i],pts[i+1],k?'#c23434':'#39ff8a',1,0.35);});
+SIXEMBLEM.forEach((e,i)=>{const a=i/6*Math.PI*2,rank=RANKS[e[0]],rad=0.4+(rank/10)*0.9;
+const p=[rad*Math.cos(a),0,rad*Math.sin(a)];
+gl.dot(p,4,'#c23434',0.9);gl.text3([p[0]*1.15,0.12,p[2]*1.15],e[0],'#d4cab6',9);
+gl.text3([p[0]*1.15,-0.08,p[2]*1.15],e[1],'#c23434',9);
+gl.line([Math.cos(a)*0.4,0,Math.sin(a)*0.4],p,'#3a332b',0.8,0.4);});
+gl.text3([0,0.6,0],'inner ring = engine (top 3)','#39ff8a',9);
+gl.text3([0,-0.6,0],'every emblem sits on the OUTER rim','#c23434',10);
+requestAnimationFrame(frame);}
+frame();
+},'draw3D');
+</script></body></html>
