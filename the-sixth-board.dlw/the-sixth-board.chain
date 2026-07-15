@@ -1,0 +1,9 @@
+ROOT0-DLW-CHAIN-v1
+index : 1409
+slug  : the-sixth-board
+seal  : dfabfb656adac2a9392f8e1a13ce31414275693ab1a38a427784df797a9cecab
+prev  : 646270753dcb3fb116572ce5f58f87722773c6dd0cf22efcc4665ea56940281e
+link  : 9d5f64faa96d75582376a62953e44880615c36e59ff799d2e29d7af7df0b9dcd
+head  : c3aaf0872984cab6fc231a85092019d31d5ff097b5e569121cd9a8d6835daa6a
+
+— the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
